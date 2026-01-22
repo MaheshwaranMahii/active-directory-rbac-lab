@@ -1,0 +1,425 @@
+================================================================================
+SAMPLE WINDOWS SECURITY EVENT LOGS - ACCESS CONTROL EVENTS
+================================================================================
+This file contains sample Windows Security Event Log entries demonstrating
+RBAC enforcement in the Active Directory lab environment.
+
+These are SAMPLE logs for demonstration purposes only.
+In a production environment, these events would be captured in Windows Event Viewer
+under Windows Logs > Security.
+
+================================================================================
+EVENT ID 4624 - SUCCESSFUL LOGON (Student Account)
+================================================================================
+Event ID: 4624
+Level: Information
+Source: Microsoft-Windows-Security-Auditing
+Time: 2024-01-15 10:23:45
+Computer: DC01.college.local
+
+Subject:
+    Security ID:        S-1-5-18
+    Account Name:       DC01$
+    Account Domain:     COLLEGE
+    Logon ID:           0x3E7
+
+Logon Information:
+    Logon Type:         3 (Network)
+    Restricted Admin Mode: -
+    Virtual Account:    No
+    Elevated Token:     No
+
+Impersonation Level:   Impersonation
+
+New Logon:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-1105
+    Account Name:       student.alice.johnson
+    Account Domain:     COLLEGE
+    Logon ID:           0x1A2B3C4D
+    Logon GUID:         {12345678-1234-1234-1234-123456789ABC}
+
+Process Information:
+    Process ID:         0x0
+    Process Name:       -
+
+Network Information:
+    Workstation Name:   CLIENT01
+    Source Network Address: 192.168.1.100
+    Source Port:        49152
+
+Detailed Authentication Information:
+    Logon Process:      NtLmSsp
+    Authentication Package: NTLM
+    Transited Services: -
+    Package Name (NTLM only): NTLM V2
+    Key Length:         128
+
+================================================================================
+EVENT ID 4656 - FILE ACCESS ATTEMPT (Student Read Success)
+================================================================================
+Event ID: 4656
+Level: Information
+Source: Microsoft-Windows-Security-Auditing
+Time: 2024-01-15 10:24:12
+Computer: DC01.college.local
+
+Subject:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-1105
+    Account Name:       student.alice.johnson
+    Account Domain:     COLLEGE
+    Logon ID:           0x1A2B3C4D
+
+Object:
+    Object Server:      Security
+    Object Type:        File
+    Object Name:        C:\SharedData\sample-document.txt
+    Handle ID:          0x1234
+    Resource Attributes: -
+
+Process Information:
+    Process ID:         0x5678
+    Process Name:       C:\Windows\System32\notepad.exe
+
+Access Request Information:
+    Transaction ID:     {00000000-0000-0000-0000-000000000000}
+    Accesses:           ReadData (or ListDirectory)
+                       ReadAttributes
+                       ReadExtendedAttributes
+                       Synchronize
+
+Access Reasons:         ReadData (or ListDirectory): Granted by DACL
+                       ReadAttributes: Granted by DACL
+                       ReadExtendedAttributes: Granted by DACL
+                       Synchronize: Granted by DACL
+
+Access Mask:           0x120089
+
+================================================================================
+EVENT ID 4656 - FILE ACCESS ATTEMPT (Student Write Denied)
+================================================================================
+Event ID: 4656
+Level: Failure
+Source: Microsoft-Windows-Security-Auditing
+Time: 2024-01-15 10:25:03
+Computer: DC01.college.local
+
+Subject:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-1105
+    Account Name:       student.alice.johnson
+    Account Domain:     COLLEGE
+    Logon ID:           0x1A2B3C4D
+
+Object:
+    Object Server:      Security
+    Object Type:        File
+    Object Name:        C:\SharedData\sample-document.txt
+    Handle ID:          0x0
+    Resource Attributes: -
+
+Process Information:
+    Process ID:         0x5678
+    Process Name:       C:\Windows\System32\notepad.exe
+
+Access Request Information:
+    Transaction ID:     {00000000-0000-0000-0000-000000000000}
+    Accesses:           WriteData (or AddFile)
+                       WriteAttributes
+                       WriteExtendedAttributes
+                       Delete
+                       Synchronize
+
+Access Reasons:         WriteData (or AddFile): Denied by DACL
+                       WriteAttributes: Denied by DACL
+                       WriteExtendedAttributes: Denied by DACL
+                       Delete: Denied by DACL
+                       Synchronize: Denied by DACL
+
+Access Mask:           0x120196
+
+Result:                Access Denied
+Failure Reason:        Access denied due to insufficient permissions.
+                       User is member of Students_RO group which has
+                       Read & Execute permissions only.
+
+================================================================================
+EVENT ID 4624 - SUCCESSFUL LOGON (Staff Account)
+================================================================================
+Event ID: 4624
+Level: Information
+Source: Microsoft-Windows-Security-Auditing
+Time: 2024-01-15 11:15:30
+Computer: DC01.college.local
+
+Subject:
+    Security ID:        S-1-5-18
+    Account Name:       DC01$
+    Account Domain:     COLLEGE
+    Logon ID:           0x3E7
+
+Logon Information:
+    Logon Type:         3 (Network)
+    Restricted Admin Mode: -
+    Virtual Account:    No
+    Elevated Token:     No
+
+Impersonation Level:   Impersonation
+
+New Logon:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-1001
+    Account Name:       staff.john.doe
+    Account Domain:     COLLEGE
+    Logon ID:           0x2B3C4D5E
+    Logon GUID:         {ABCDEF12-3456-7890-ABCD-EF1234567890}
+
+Process Information:
+    Process ID:         0x0
+    Process Name:       -
+
+Network Information:
+    Workstation Name:   CLIENT02
+    Source Network Address: 192.168.1.101
+    Source Port:        49153
+
+Detailed Authentication Information:
+    Logon Process:      Kerberos
+    Authentication Package: Kerberos
+    Transited Services: -
+    Package Name (NTLM only): -
+    Key Length:         0
+
+================================================================================
+EVENT ID 4656 - FILE ACCESS ATTEMPT (Staff Write Success)
+================================================================================
+Event ID: 4656
+Level: Information
+Source: Microsoft-Windows-Security-Auditing
+Time: 2024-01-15 11:16:45
+Computer: DC01.college.local
+
+Subject:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-1001
+    Account Name:       staff.john.doe
+    Account Domain:     COLLEGE
+    Logon ID:           0x2B3C4D5E
+
+Object:
+    Object Server:      Security
+    Object Type:        File
+    Object Name:        C:\SharedData\sample-document.txt
+    Handle ID:          0x2345
+    Resource Attributes: -
+
+Process Information:
+    Process ID:         0x6789
+    Process Name:       C:\Windows\System32\notepad.exe
+
+Access Request Information:
+    Transaction ID:     {00000000-0000-0000-0000-000000000000}
+    Accesses:           WriteData (or AddFile)
+                       WriteAttributes
+                       WriteExtendedAttributes
+                       Delete
+                       Synchronize
+
+Access Reasons:         WriteData (or AddFile): Granted by DACL
+                       WriteAttributes: Granted by DACL
+                       WriteExtendedAttributes: Granted by DACL
+                       Delete: Granted by DACL
+                       Synchronize: Granted by DACL
+
+Access Mask:           0x120196
+
+Result:                Access Granted
+Success Reason:        User is member of Staff_RW group which has
+                       Modify permissions (Read, Write, Execute, Delete).
+
+================================================================================
+EVENT ID 4663 - FILE ACCESS SUCCESS (Staff File Creation)
+================================================================================
+Event ID: 4663
+Level: Information
+Source: Microsoft-Windows-Security-Auditing
+Time: 2024-01-15 11:17:22
+Computer: DC01.college.local
+
+Subject:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-1001
+    Account Name:       staff.john.doe
+    Account Domain:     COLLEGE
+    Logon ID:           0x2B3C4D5E
+
+Object:
+    Object Server:      Security
+    Object Type:        File
+    Object Name:        C:\SharedData\new-document.txt
+    Handle ID:          0x3456
+    Resource Attributes: S:AI (Success, Audit Inheritance)
+
+Process Information:
+    Process ID:         0x6789
+    Process Name:       C:\Windows\System32\notepad.exe
+
+Access Request Information:
+    Accesses:           WriteData (or AddFile)
+                       WriteAttributes
+                       Synchronize
+
+Access Mask:           0x120116
+
+Result:                Access Granted
+
+================================================================================
+EVENT ID 4625 - FAILED LOGON ATTEMPT (Account Lockout)
+================================================================================
+Event ID: 4625
+Level: Warning
+Source: Microsoft-Windows-Security-Auditing
+Time: 2024-01-15 14:30:15
+Computer: DC01.college.local
+
+Subject:
+    Security ID:        S-1-5-18
+    Account Name:       DC01$
+    Account Domain:     COLLEGE
+    Logon ID:           0x3E7
+
+Logon Information:
+    Logon Type:         3 (Network)
+    Restricted Admin Mode: -
+    Virtual Account:    No
+    Elevated Token:     No
+
+Impersonation Level:   Impersonation
+
+Account For Which Logon Failed:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-1105
+    Account Name:       student.alice.johnson
+    Account Domain:     COLLEGE
+
+Failure Information:
+    Failure Reason:     Unknown user name or bad password.
+    Status:             0xC000006D
+    Sub Status:         0xC000006A
+
+Process Information:
+    Process ID:         0x0
+    Process Name:       -
+
+Network Information:
+    Workstation Name:   CLIENT01
+    Source Network Address: 192.168.1.100
+    Source Port:        49154
+
+Detailed Authentication Information:
+    Logon Process:      NtLmSsp
+    Authentication Package: NTLM
+    Transited Services: -
+    Package Name (NTLM only): NTLM V2
+    Key Length:         128
+
+================================================================================
+EVENT ID 4740 - ACCOUNT LOCKED OUT
+================================================================================
+Event ID: 4740
+Level: Warning
+Source: Microsoft-Windows-Security-Auditing
+Time: 2024-01-15 14:30:20
+Computer: DC01.college.local
+
+Subject:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-1105
+    Account Name:       student.alice.johnson
+    Account Domain:     COLLEGE
+    Logon ID:           0x0
+
+Target Account:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-1105
+    Account Name:       student.alice.johnson
+    Account Domain:     COLLEGE
+
+Additional Information:
+    Lockout Duration:   30 minutes
+    Lockout Threshold:  5 failed attempts
+    Failed Attempts:    5
+
+================================================================================
+EVENT ID 4728 - GROUP MEMBERSHIP CHANGE (User Added to Group)
+================================================================================
+Event ID: 4728
+Level: Information
+Source: Microsoft-Windows-Security-Auditing
+Time: 2024-01-15 09:00:00
+Computer: DC01.college.local
+
+Subject:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-500
+    Account Name:       Administrator
+    Account Domain:     COLLEGE
+    Logon ID:           0x1A2B3C4D
+
+Target Account:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-1001
+    Account Name:       staff.john.doe
+    Account Domain:     COLLEGE
+
+Member:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-1001
+    Account Name:       staff.john.doe
+
+Group:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-2101
+    Group Name:         Staff_RW
+    Group Domain:       COLLEGE
+
+Additional Information:
+    Privileges:         -
+
+================================================================================
+EVENT ID 4732 - GROUP MEMBERSHIP CHANGE (User Removed from Group)
+================================================================================
+Event ID: 4732
+Level: Information
+Source: Microsoft-Windows-Security-Auditing
+Time: 2024-01-15 15:45:00
+Computer: DC01.college.local
+
+Subject:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-500
+    Account Name:       Administrator
+    Account Domain:     COLLEGE
+    Logon ID:           0x1A2B3C4D
+
+Target Account:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-1001
+    Account Name:       staff.john.doe
+    Account Domain:     COLLEGE
+
+Member:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-1001
+    Account Name:       staff.john.doe
+
+Group:
+    Security ID:        S-1-5-21-1234567890-123456789-123456789-2101
+    Group Name:         Staff_RW
+    Group Domain:       COLLEGE
+
+Additional Information:
+    Privileges:         -
+
+================================================================================
+END OF SAMPLE LOGS
+================================================================================
+
+These sample logs demonstrate:
+1. Successful student logon and read access
+2. Denied write attempt by student (RBAC enforcement)
+3. Successful staff logon and write access
+4. Account lockout after failed login attempts
+5. Group membership changes for audit trail
+
+In production, these events should be:
+- Collected by SIEM systems
+- Monitored for security incidents
+- Retained per compliance requirements
+- Alerted on for suspicious activity
+

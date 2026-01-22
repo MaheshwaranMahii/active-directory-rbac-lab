@@ -1,0 +1,34 @@
+This file is a placeholder for the Active Directory RBAC architecture diagram.
+
+In a complete implementation, this would contain a visual diagram showing:
+
+1. Active Directory Domain Structure
+   - Domain Controller
+   - Organizational Units (Staff OU, Students OU, Groups OU)
+   - Security Groups (Staff_RW, Students_RO)
+   - User accounts organized by OU
+
+2. File System Structure
+   - Shared folder (C:\SharedData)
+   - NTFS permissions mapping
+   - Permission inheritance flow
+
+3. Access Control Flow
+   - User authentication process
+   - Group membership verification
+   - Permission evaluation
+   - Access granted/denied decision
+
+4. Security Components
+   - Password policy enforcement
+   - Account lockout mechanism
+   - Audit logging to Windows Event Log
+
+The diagram would typically be created using tools such as:
+- Microsoft Visio
+- Draw.io / diagrams.net
+- Lucidchart
+- PowerPoint
+
+For this educational lab, the architecture can be understood through the documentation and scripts provided.
+
